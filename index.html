@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>아마스빈</title>
+
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+
+<body>
+<header class="header">
+    <div class="header__inner">
+      <!-- 로고 -->
+      <h1 class="header__logo">
+        <a href="#" aria-label="아마스빈 홈">
+          <img
+            src="./img/main.logo.png"
+            alt="amaSvin"
+          />
+        </a>
+      </h1>
+
+      <!-- 모바일 햄버거 버튼 -->
+      <button
+        type="button"
+        class="header__menu-button"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- 메뉴 -->
+      <nav
+        id="main-navigation"
+        class="header__nav"
+        aria-label="주요 메뉴"
+      >
+        <ul class="header__menu">
+          <li><a href="#drink">음료</a></li>
+          <li><a href="#dessert">디저트</a></li>
+          <li><a href="#event">이벤트</a></li>
+          <li><a href="#store">매장안내</a></li>
+        </ul>
+      </nav>
+    </div>
+</header>
+
+  <!-- main은 한 번만 사용 -->
+  <main>
+    <!-- 메인 비주얼 -->
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">여름 한정 출시</p>
+
+          <h2 class="hero__heading">
+            싱그러운 여름의 맛을 담은 시즌 메뉴
+          </h2>
+
+          <img
+            class="hero__title-image"
+            src="./img/plumnlime.png"
+            alt="PLUM &amp; LIME"
+          />
+
+          <div class="hero__description">
+            <p>2026년 7월 29일(수)부터 즐겨보세요.</p>
+            <p>※ 시즌 한정 메뉴로 조기 품절될 수 있습니다.</p>
+          </div>
+
+          <div class="hero__buttons">
+            <a
+              class="hero__button hero__button--primary"
+              href="#drink"
+            >
+              신메뉴 보러가기
+            </a>
+
+            <a
+              class="hero__button hero__button--event"
+              href="#event"
+            >
+              이벤트 참여하기
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 히비스커스 상품 -->
+    <section id="drink" class="product product--hibiscus">
+      <div class="product__inner">
+        <div class="product__content">
+          <div class="product__label">
+            <img
+              src="./img/plum_icon.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>SUNSET TIME SIGNATURE</span>
+          </div>
+
+          <h2 class="product__title">
+            플럼 히비스커스<br />
+            쿨 티
+          </h2>
+
+          <p class="product__title-en">
+            Plum Hibiscus Cool Tea
+          </p>
+
+          <p class="product__description">
+            선셋 타임에 어울리는 보랏빛 노을 담았습니다.<br />
+            새콤달콤한 자두와 히비스커스의 깊은 풍미가<br />
+            풀사이드 선베드 위 당신의 여름을 완성시켜요.
+          </p>
+
+          <ul class="product__tags" aria-label="상품 특징">
+            <li>#선셋바이브</li>
+            <li>#히비스커스</li>
+            <li>#청량감MAX</li>
+          </ul>
+
+          <p class="product__price">
+            <span class="product__currency">₩</span>6,000
+          </p>
+        </div>
+
+        <div class="product__visual">
+          <img
+            src="./img/plum_drink.png"
+            alt="플럼 히비스커스 쿨 티"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="product product--lime">
+      <div class="product__inner">
+        <!-- 왼쪽 음료 이미지 -->
+        <div class="product__visual product__visual--lime">
+          <!-- 음료 뒤에서 회전하는 원형 로고 -->
+          <img
+            class="product__circle"
+            src="./img/circle_logo.png"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <!-- 라임 음료 -->
+          <img
+            class="product__drink"
+            src="./img/lime_drinks.png"
+            alt="매실 라임 에이드"
+          />
+        </div>
+
+        <!-- 오른쪽 상품 설명 -->
+        <div class="product__content">
+          <div class="product__label">
+            <img
+              src="./img/lime_icon.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>POOLSIDE BEST</span>
+          </div>
+
+          <h2 class="product__title">
+            매실 라임<br />
+            에이드
+          </h2>
+
+          <p class="product__title-en">
+            Maesil Lime Ade
+          </p>
+
+          <p class="product__description">
+            한 모금에 갈증이 사라지는 풀사이드 베스트 드링크.<br />
+            국내산 매실청과 상큼한 라임의 완벽한 밸런스,<br />
+            수영 후 가장 먼저 찾게 될 시원함을 선사합니다.
+          </p>
+
+          <ul class="product__tags" aria-label="상품 특징">
+            <li>#갈증해소</li>
+            <li>#국내산매실</li>
+            <li>#풀사이드추천</li>
+          </ul>
+
+          <p class="product__price">
+            <span class="product__currency">₩</span>6,000
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dessert" class="macaron">
+      <div class="macaron__inner">
+        <div class="macaron__heading">
+          <div class="macaron__label">
+            <img
+              src="./img/dessert_icon.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <span>POOL BAR DESSERT PLATTER</span>
+          </div>
+
+          <h2 class="macaron__title">썸머 마카롱</h2>
+
+          <p class="macaron__title-en">
+            Summer Macaron Collection
+          </p>
+
+          <p class="macaron__description">
+            풀바 디저트 플래터의 완성. 파스텔톤 마카롱으로<br />
+            수영장 위 선베드에서 즐기는 달콤한 휴식
+          </p>
+        </div>
+
+        <ul class="macaron__list">
+          <li class="macaron__item">
+            <a href="#" class="macaron__link">
+              <div class="macaron__image">
+                <img
+                  src="./img/dessert_01.png"
+                  alt="핑크 피치 마카롱"
+                />
+              </div>
+
+              <div class="macaron__info">
+                <h3>PINK PEACH</h3>
+                <p>복숭아 요거트</p>
+                <strong>₩3,500</strong>
+              </div>
+            </a>
+          </li>
+
+          <li class="macaron__item">
+            <a href="#" class="macaron__link">
+              <div class="macaron__image">
+                <img
+                  src="./img/dessert_02.png"
+                  alt="트로피컬 망고 마카롱"
+                />
+              </div>
+
+              <div class="macaron__info">
+                <h3>TROPICAL MANGO</h3>
+                <p>망고 패션후르츠</p>
+                <strong>₩3,500</strong>
+              </div>
+            </a>
+          </li>
+
+          <li class="macaron__item">
+            <a href="#" class="macaron__link">
+              <div class="macaron__image">
+                <img
+                  src="./img/dessert_03.png"
+                  alt="풀 레몬 마카롱"
+                />
+              </div>
+
+              <div class="macaron__info">
+                <h3>POOL LEMON</h3>
+                <p>블루레몬</p>
+                <strong>₩3,500</strong>
+              </div>
+            </a>
+          </li>
+
+          <li class="macaron__item">
+            <a href="#" class="macaron__link">
+              <div class="macaron__image">
+                <img
+                  src="./img/dessert_04.png"
+                  alt="워터멜론 스플래시 마카롱"
+                />
+              </div>
+
+              <div class="macaron__info">
+                <h3>WATERMELON SPLASH</h3>
+                <p>수박 라즈베리</p>
+                <strong>₩3,500</strong>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 영상 영역 -->
+      <section class="video-section">
+        <div class="video-section__inner">
+          <img
+            class="video-section__media"
+            src="./img/video_example.png"
+            alt="영상 준비 중"
+          />
+        </div>
+      </section>
+
+    <section id="event" class="event">
+      <picture class="event__picture">
+        <!-- 모바일 -->
+        <source
+          media="(max-width: 767px)"
+          srcset="./img/event_phone.png"
+        />
+
+        <!-- 태블릿 -->
+        <source
+          media="(max-width: 1024px)"
+          srcset="./img/event_tab.png"
+        />
+
+        <!-- PC -->
+        <img
+          class="event__background"
+          src="./img/event_bg.png"
+          alt="인스타그램 여름 한정 인증 이벤트"
+        />
+      </picture>
+
+      <a href="https://www.instagram.com/amasvin_korea/" class="event__button" target="_blank">
+        <span class="event__button-text">
+          이벤트 참여하기
+        </span>
+
+        <img
+          class="event__button-arrow"
+          src="./img/event_arrow.png"
+          alt=""
+          aria-hidden="true"
+        />
+      </a>
+    </section>
+
+
+    <!-- 매장 안내 -->
+    <section id="store" class="store">
+      <div class="store__inner">
+        <img
+          class="store__title-icon"
+          src="./img/info_location.png"
+          alt=""
+          aria-hidden="true"
+        />
+
+    <h2 class="store__title">
+      가장 가까운 아마스빈 풀바는?
+    </h2>
+
+    <p class="store__description">
+      전국 아마스빈 매장에서 여름 한정 풀바 메뉴를 만나보세요.<br />
+      시원한 선베드와 함께 당신의 여름을 기다립니다.
+    </p>
+
+    <div class="store__buttons">
+      <a href="https://naver.me/x7eiiGXR" class="store__button store__button--primary" target="_blank">
+        <img
+          src="./img/info_icon1.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <span>매장 찾기</span>
+      </a>
+
+      <a href="https://www.amasvin.com/sub/membership.html" class="store__button store__button--secondary" target="_blank">
+        <img
+          src="./img/info_icon2.png"
+          alt=""
+          aria-hidden="true"
+        />
+        <span>앱 다운로드</span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__inner">
+    <a href="#" class="footer__logo">
+      <img
+        src="./img/footer_logo.png"
+        alt="amaSvin"
+      />
+    </a>
+
+    <div class="footer__information">
+      <p>
+        전국 가맹문의: 1899-8608
+        <span aria-hidden="true"></span>
+        서울 & 중부권 지사 대표번호 1899-8603
+        <span aria-hidden="true"></span>
+        서울 & 중부권 지사 가맹문의 02-866-7043
+      </p>
+
+      <p>
+        사업자등록번호:605-86-27507
+        <span aria-hidden="true"></span>
+        (주) 비케이컴퍼니 대표이사 김관용
+        <span aria-hidden="true"></span>
+        부산 진구 중앙대로 666번길 17 8층
+      </p>
+
+      <p>
+        TEL:1899-8608
+        <span aria-hidden="true"></span>
+        amasvin_sns@naver.com
+      </p>
+
+      <p class="footer__copyright">
+        © BKF CO., LTD. All Rights Reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+  </main>
+
+   <button type="button" class="go-top" aria-label="맨 위로 이동">
+    <img src="./img/go_top.png" alt="" aria-hidden="true" />
+    <span>TOP</span>
+  </button>
+  
+  <script src="./js/main.js"></script>
+
+</body>
+</html>
