@@ -1151,11 +1151,34 @@ main {
 
   /* 히비스커스는 조금 크게 */
   .product--hibiscus .product__visual img {
-    width: min(72vw, 285px);
+    width: min(72vw, 230px);
   }
 
 }
+@media (max-width: 767px) {
+  .product__visual img,
+  .product--hibiscus .product__visual img,
+  .product--lime .product__drink,
+  .product--lime .product__circle {
+    animation: none !important;
+    transition: none !important;
+  }
 
+  /* 히비스커스 음료 위치 고정 */
+  .product--hibiscus .product__visual img {
+    transform: none !important;
+  }
+
+  /* 라임 음료 위치 고정 */
+  .product--lime .product__drink {
+    transform: translateX(18px) !important;
+  }
+
+  /* 회전 원형 이미지 숨김 */
+  .product--lime .product__circle {
+    display: none;
+  }
+}
 
 /* 태블릿 */
 @media (min-width: 768px) and (max-width: 1200px) {
