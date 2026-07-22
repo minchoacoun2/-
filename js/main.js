@@ -109,4 +109,51 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("scroll", updateHeader);
     updateHeader();
   }
+
+  const promotionVideo = document.querySelector(
+  ".video-section__media"
+);
+
+const soundButton = document.querySelector(
+  ".video-section__sound"
+);
+
+if (promotionVideo && soundButton) {
+  soundButton.addEventListener("click", function () {
+    promotionVideo.muted = !promotionVideo.muted;
+
+    if (promotionVideo.muted) {
+      soundButton.textContent = "🔇 소리 켜기";
+      soundButton.setAttribute("aria-label", "영상 소리 켜기");
+    } else {
+      soundButton.textContent = "🔊 소리 끄기";
+      soundButton.setAttribute("aria-label", "영상 소리 끄기");
+
+      promotionVideo.play().catch(function () {});
+    }
+  });
+
+  const videoObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          promotionVideo.play().catch(function () {});
+        } else {
+          promotionVideo.pause();
+        }
+      });
+    },
+    {
+      threshold: 0.3
+    }
+  );
+
+  videoObserver.observe(promotionVideo);
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      promotionVideo.pause();
+    }
+  });
+}
 });

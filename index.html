@@ -302,16 +302,32 @@
       </div>
     </section>
 
-    <!-- 영상 영역 -->
-      <section class="video-section">
-        <div class="video-section__inner">
-          <img
-            class="video-section__media"
-            src="./img/video_example.png"
-            alt="영상 준비 중"
+    <section class="video-section">
+      <div class="video-section__inner">
+        <video
+          class="video-section__media"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="아마스빈 소개 영상"
+        >
+          <source
+            src="./video/amasvin_final.mp4"
+            type="video/mp4"
           />
-        </div>
-      </section>
+        </video>
+
+        <button
+          type="button"
+          class="video-section__sound"
+          aria-label="영상 소리 켜기"
+        >
+          🔇 소리 켜기
+        </button>
+      </div>
+    </section>
 
     <section id="event" class="event">
       <picture class="event__picture">
