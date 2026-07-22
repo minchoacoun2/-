@@ -1016,7 +1016,7 @@ main {
   }
 
   .product--hibiscus .product__visual img {
-    width: min(100%, 350px);
+    width: min(100%, 280px);
   }
   
 }
@@ -1151,8 +1151,10 @@ main {
 
   /* 히비스커스는 조금 크게 */
   .product--hibiscus .product__visual img {
-    width: min(72vw, 230px);
+    width: min(64vw, 250px);
   }
+
+  
 
 }
 @media (max-width: 767px) {
@@ -1316,7 +1318,7 @@ main {
   }
 
   .product--lime .product__visual--lime .product__drink {
-    width: 320px;
+    width: 280px;
     max-width: 100%;
   }
 
@@ -2444,5 +2446,31 @@ main {
 
   .go-top span {
     font-size: 10px;
+  }
+}
+
+/* 태블릿: 음료 소개 효과 제거 */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .product__visual img,
+  .product--hibiscus .product__visual img,
+  .product--lime .product__drink,
+  .product--lime .product__circle {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* 히비스커스 음료 고정 */
+  .product--hibiscus .product__visual img {
+    transform: none !important;
+  }
+
+  /* 라임 음료 고정 */
+  .product--lime .product__drink {
+    transform: none !important;
+  }
+
+  /* 라임 뒤 원형 이미지 제거 */
+  .product--lime .product__circle {
+    display: none;
   }
 }
