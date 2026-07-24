@@ -1885,7 +1885,7 @@ main {
   padding: 65px 40px;
 
   background-color: #eef8ff;
-  background-image: url("../img/video_bg.png");
+  background-image: url("../img/desert.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -1989,7 +1989,7 @@ main {
     padding: 0 0 20px;
 
     background-color: #eef8ff;
-    background-image: url("../img/video_bg.png");
+    background-image: url("../img/desert.png");
     background-position: center;
     background-size: cover;
   }
