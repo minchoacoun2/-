@@ -691,7 +691,6 @@ main {
 
   background-repeat: no-repeat;
   background-position: center;
-  background-size: cover;
 }
 
 .product__inner {
@@ -849,46 +848,22 @@ main {
   );
 }
 
-@keyframes drinkWiggle {
-  0%,
-  100% {
-    transform: translateX(0) rotate(0deg);
-  }
-
-  25% {
-    transform: translateX(-4px) rotate(-1.5deg);
-  }
-
-  50% {
-    transform: translateX(0) rotate(0deg);
-  }
-
-  75% {
-    transform: translateX(4px) rotate(1.5deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .product__visual img {
-    animation: none;
-  }
-}
-
 /* ==============================
    Hibiscus
 ============================== */
 
 .product--hibiscus {
-  background-color: #fff6f7;
+   background-color: #fff6f7;
   background-image: url("../img/plum_bg.png");
-  background-position: bottom;
   background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* 둥근 라벨 */
 .product--hibiscus .product__label {
   color: #ff397b;
-  background-color: #ffe0ee;
+  background-color: #FFD3F4;
 }
 
 /* 영문 제목과 가격 */
@@ -913,8 +888,9 @@ main {
 .product--lime {
   background-color: #fffef3;
   background-image: url("../img/lime_bg.png");
-  background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 /* PC에서만 라임 설명을 오른쪽으로 이동 */
@@ -1041,8 +1017,7 @@ main {
 @media (max-width: 767px) {
   .product {
     width: 100%;
-    min-height: auto;
-
+    min-height: 100svh;
     background-position: center bottom;
     background-size: cover;
   }
@@ -1050,13 +1025,14 @@ main {
   .product__inner {
     width: calc(100% - 40px);
     max-width: none;
-    min-height: auto;
+    min-height: 100svh;
     margin: 0 auto;
     padding: 56px 0 48px;
 
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 0;
   }
 
@@ -1232,63 +1208,7 @@ main {
   justify-content: center;
 }
 
-/* 뒤에서 회전하는 원형 */
-.product--lime .product__visual--lime .product__circle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
 
-  display: block;
-
-  max-width: none;
-  min-height: 0;
-  height: auto;
-  margin: 0;
-
-  opacity: 0.18;
-  filter: none;
-  pointer-events: none;
-
-  transform: translate(-50%, -50%);
-  transform-origin: center;
-
-  animation: limeCircleSpin 28s linear infinite;
-}
-
-/* 고정된 라임 음료 */
-.product--lime .product__visual--lime .product__drink {
-  position: relative;
-  z-index: 1;
-
-  display: block;
-
-  min-height: 0;
-  height: auto;
-  margin: 0;
-
-  filter: drop-shadow(
-    0 22px 17px rgba(114, 159, 12, 0.16)
-  );
-
-  transform: none;
-  animation: none;
-}
-
-/* 원형 회전 */
-@keyframes limeCircleSpin {
-  from {
-    transform:
-      translate(-50%, -50%)
-      rotate(0deg);
-  }
-
-  to {
-    transform:
-      translate(-50%, -50%)
-      rotate(360deg);
-  }
-}
 
 /* PC */
 @media (min-width: 1201px) {
@@ -2472,5 +2392,115 @@ main {
   /* 라임 뒤 원형 이미지 제거 */
   .product--lime .product__circle {
     display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .product--hibiscus,
+  .product--lime {
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* ==============================
+   Product Text Reveal
+============================== */
+
+.product .product__content > * {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(4px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.7s ease;
+}
+
+.product .product__content.is-text-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.product .product__content > :nth-child(1) {
+  transition-delay: 0s;
+}
+
+.product .product__content > :nth-child(2) {
+  transition-delay: 0.09s;
+}
+
+.product .product__content > :nth-child(3) {
+  transition-delay: 0.18s;
+}
+
+.product .product__content > :nth-child(4) {
+  transition-delay: 0.27s;
+}
+
+.product .product__content > :nth-child(5) {
+  transition-delay: 0.36s;
+}
+
+@media (max-width: 767px) {
+  .product .product__content > * {
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product .product__content > * {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* 태블릿: 라임 배경과 텍스트를 오른쪽으로 이동 */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .product--lime {
+    background-position:
+      calc(50% + clamp(55px, 8vw, 90px))
+      center;
+  }
+
+  .product--lime .product__content {
+    transform: translateX(clamp(45px, 6vw, 70px));
+  }
+}
+
+/* 모바일 전용 음료 배경 */
+@media (max-width: 767px) {
+  .product--hibiscus {
+    background-image: url("../img/plum_mobile.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .product--lime {
+    background-image: url("../img/lime_mobile.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+main > section,
+.footer {
+  scroll-margin-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
